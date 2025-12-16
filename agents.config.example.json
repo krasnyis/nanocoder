@@ -56,6 +56,9 @@
 				},
 				"alwaysAllow": ["list_repositories"]
 			}
-		]
+		],
+		"nanocoderTools": {
+			"alwaysAllow": ["execute_bash"]
+		}
 	}
 }
