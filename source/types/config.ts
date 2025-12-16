@@ -76,6 +76,7 @@ export interface AppConfig {
 			maxAttempts: number;
 			backoffMs: number;
 		};
+		alwaysAllow?: string[];
 		description?: string;
 		tags?: string[];
 		enabled?: boolean;
@@ -89,6 +90,14 @@ export interface AppConfig {
 		languages: string[]; // File extensions this server handles
 		env?: Record<string, string>;
 	}[];
+
+	// Tools that can run automatically in non-interactive mode
+	alwaysAllow?: string[];
+
+	// Nanocoder-specific tool configurations
+	nanocoderTools?: {
+		alwaysAllow?: string[];
+	};
 }
 
 export interface UserPreferences {

@@ -63,6 +63,7 @@ export function MCP({toolManager}: MCPProps) {
         "transport": "stdio",
         "command": "node",
         "args": ["path/to/server.js"],
+        "autoApprovedCommands": ["safe_read", "status"],
         "env": {
           "API_KEY": "your-key"
         }
@@ -121,6 +122,14 @@ export function MCP({toolManager}: MCPProps) {
 											{serverInfo.description}
 										</Text>
 									)}
+
+									{serverInfo?.autoApprovedCommands &&
+										serverInfo.autoApprovedCommands.length > 0 && (
+											<Text color={colors.secondary}>
+												Auto-approved tools:{' '}
+												{serverInfo.autoApprovedCommands.join(', ')}
+											</Text>
+										)}
 
 									{serverInfo?.tags && serverInfo.tags.length > 0 && (
 										<Text color={colors.secondary}>

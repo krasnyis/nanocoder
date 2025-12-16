@@ -3,6 +3,7 @@ import AssistantMessage from '@/components/assistant-message';
 import ErrorMessage from '@/components/error-message';
 import UserMessage from '@/components/user-message';
 import WarningMessage from '@/components/warning-message';
+import {appConfig} from '@/config/index';
 import {getModelContextLimit} from '@/models/index';
 import {promptHistory} from '@/prompt-history';
 import {createTokenizer} from '@/tokenization/index';
@@ -135,6 +136,12 @@ export function useChatHandler({
 }: UseChatHandlerProps) {
 	// Conversation state manager for enhanced context
 	const conversationStateManager = React.useRef(new ConversationStateManager());
+
+	// Tools that are permitted to auto-run in non-interactive mode
+	const nonInteractiveAllowList = React.useMemo(
+		() => new Set(appConfig.alwaysAllow ?? []),
+		[],
+	);
 
 	// State for streaming message content
 	const [streamingContent, setStreamingContent] = React.useState<string>('');
@@ -533,13 +540,19 @@ export function useChatHandler({
 					// Execute directly if:
 					// 1. Validation failed (need to send error back to model)
 					// 2. Tool has needsApproval: false
-					// 3. In auto-accept mode (except bash which always needs approval)
+					// 3. Explicitly allowed in non-interactive mode
+					// 4. In auto-accept mode (except bash which always needs approval)
 					const isBashTool = toolCall.function.name === 'execute_bash';
-					if (
+					const isNonInteractiveAllowed =
+						nonInteractiveMode &&
+						nonInteractiveAllowList.has(toolCall.function.name);
+					const shouldExecuteDirectly =
 						validationFailed ||
 						!toolNeedsApproval ||
-						(developmentMode === 'auto-accept' && !isBashTool)
-					) {
+						isNonInteractiveAllowed ||
+						(developmentMode === 'auto-accept' && !isBashTool);
+
+					if (shouldExecuteDirectly) {
 						toolsToExecuteDirectly.push(toolCall);
 					} else {
 						toolsNeedingConfirmation.push(toolCall);
