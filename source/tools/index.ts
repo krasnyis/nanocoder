@@ -1,6 +1,7 @@
 import {createFileTool} from '@/tools/create-file';
 import {deleteLinesTool} from '@/tools/delete-lines';
 import {executeBashTool} from '@/tools/execute-bash';
+import {executePowershellTool} from '@/tools/execute-powershell';
 import {fetchUrlTool} from '@/tools/fetch-url';
 import {findFilesTool} from '@/tools/find-files';
 import {insertLinesTool} from '@/tools/insert-lines';
@@ -25,6 +26,7 @@ const allTools: NanocoderToolExport[] = [
 	replaceLinesTool,
 	deleteLinesTool,
 	executeBashTool,
+	executePowershellTool,
 	webSearchTool,
 	fetchUrlTool,
 	findFilesTool,

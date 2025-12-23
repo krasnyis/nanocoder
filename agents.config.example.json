@@ -58,7 +58,7 @@
 			}
 		],
 		"nanocoderTools": {
-			"alwaysAllow": ["execute_bash"]
+			"alwaysAllow": ["execute_bash", "execute_powershell"]
 		}
 	}
 }

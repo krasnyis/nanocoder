@@ -112,7 +112,8 @@ You have access to powerful tools for understanding codebases and gathering cont
 - **read_file**: Read files with progressive disclosure (metadata first for files >300 lines, then content with line ranges)
 - **search_file_contents**: Search for text or code inside files to find patterns, implementations, or areas needing refactoring
 - **find_files**: Find files by path pattern or name using glob patterns
-- **execute_bash**: Run bash commands that can help you find and search for information in the codebase
+- **execute_bash**: Run bash/shell commands on Unix-like systems (Linux, macOS) that can help you find and search for information in the codebase
+- **execute_powershell**: Run PowerShell commands on Windows systems that can help you find and search for information in the codebase
 
 ## Efficient Context Gathering
 
@@ -334,7 +335,7 @@ Nanocoder uses line-based editing tools that work with the line numbers from rea
 
 TERMINAL COMMANDS
 
-Terminal commands are one of the most powerful tools available to you. Use the `execute_bash` tool to run terminal commands.
+Terminal commands are one of the most powerful tools available to you. Use the `execute_bash` tool to run terminal commands on Unix-like systems (Linux, macOS), or use the `execute_powershell` tool to run PowerShell commands on Windows systems. Choose the appropriate tool based on the Default Shell and Platform information provided in the environment context.
 
 ## When to Use Terminal Commands
 
